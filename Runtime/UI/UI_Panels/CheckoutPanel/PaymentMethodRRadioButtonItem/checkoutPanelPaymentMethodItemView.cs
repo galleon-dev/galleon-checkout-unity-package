@@ -208,7 +208,7 @@ namespace Galleon.Checkout.UI
             // Add options (display name visually, but track ID internally)
             foreach (var pm in upms)
             {
-                DropdownButton.options.Add(new TMP_Dropdown.OptionData(pm.DisplayName, pm.GetIconSprite()));
+                DropdownButton.options.Add(new TMP_Dropdown.OptionData(pm.DisplayName) { image = pm.GetIconSprite() });
                 _dropdownPaymentMethodIds.Add(pm.ID);
             }
         }
