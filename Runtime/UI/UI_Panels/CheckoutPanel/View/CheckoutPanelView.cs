@@ -304,7 +304,7 @@ namespace Galleon.Checkout.UI
                     Icon = ManagePaymentSprites.GetPaymentIcon(paymentMethod);
                 }
 
-                var newOption = new TMP_Dropdown.OptionData(paymentMethod.DisplayName, Icon);
+                var newOption = new TMP_Dropdown.OptionData(paymentMethod.DisplayName) { image = Icon };
 
                 DropdownMenu.options.Add(newOption);
 
