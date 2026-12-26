@@ -50,11 +50,11 @@ namespace Galleon.SampleApp
             await CheckoutAPI.Initialize(new CheckoutConfiguration()
                                          {
                                             #if GALLEON_PROD
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2UucHJvZC5hcHAiLCJpYXQiOjE3NTczMjUxNzZ9.vx5KdC6JVTsxtw4YmSFwSgy4UUw1RtRe5r3bHUqYJhk",  // PROD
+                                            JWT                     = "",  // PROD - set your own key, never commit it
                                             #elif DEBUG
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2Uuc2IuYXBwIiwiaWF0IjoxNzU2Nzk5OTA4fQ.JzzQK4LWemC_VVITMUd-N1B8Ej6ORLdd5rv46LWFK44",    // TEST
+                                            JWT                     = "",    // TEST - set your own key, never commit it
                                             #else 
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2UucHJvZC5hcHAiLCJpYXQiOjE3NTczMjUxNzZ9.vx5KdC6JVTsxtw4YmSFwSgy4UUw1RtRe5r3bHUqYJhk",  // PROD
+                                            JWT                     = "",  // PROD - set your own key, never commit it
                                             #endif
                                          
                                             #if DEBUG
@@ -124,11 +124,11 @@ namespace Galleon.SampleApp
             await CheckoutAPI.Initialize(new CheckoutConfiguration()
                                          {
                                             #if GALLEON_PROD
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2UucHJvZC5hcHAiLCJpYXQiOjE3NTczMjUxNzZ9.vx5KdC6JVTsxtw4YmSFwSgy4UUw1RtRe5r3bHUqYJhk",  // PROD
+                                            JWT                     = "",  // PROD - set your own key, never commit it
                                             #elif DEBUG
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2Uuc2IuYXBwIiwiaWF0IjoxNzU2Nzk5OTA4fQ.JzzQK4LWemC_VVITMUd-N1B8Ej6ORLdd5rv46LWFK44",    // TEST
+                                            JWT                     = "",    // TEST - set your own key, never commit it
                                             #else 
-                                            JWT                     = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2UucHJvZC5hcHAiLCJpYXQiOjE3NTczMjUxNzZ9.vx5KdC6JVTsxtw4YmSFwSgy4UUw1RtRe5r3bHUqYJhk",  // PROD
+                                            JWT                     = "",  // PROD - set your own key, never commit it
                                             #endif
                                          
                                             #if DEBUG

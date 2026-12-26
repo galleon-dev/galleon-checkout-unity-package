@@ -228,7 +228,7 @@ namespace Galleon.Checkout
                                   
                                   /// Response Example :
                                   /// {
-                                  ///     "accessToken" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6InBheWVyIiwiaXNzIjoiR2FsbGVvbiIsImF1ZCI6InRlc3QuYXBwIn0.xdg3d7xMIVAhDm_9JpSl5MENnmWAaZDHRjApWUMj-t8",
+                                  ///     "accessToken" : "<redacted>",
                                   ///     "appId"       : "test.app",
                                   ///     "id"          : 1,
                                   ///     "externalId"  : "user id 1"
@@ -266,7 +266,7 @@ namespace Galleon.Checkout
                                   ///                   "Headers"       :
                                   ///                                   {
                                   ///                                       "Content-Type" : "application/json",
-                                  ///                                       "BT-API-KEY"   : "key_test_us_pvt_Vii1FVRcm9BVtiUjZQBsX.2cb2d1e874906289f09adb4640bdf3d9"
+                                  ///                                       "BT-API-KEY"   : "<redacted>"
                                   ///                                   }
                                   ///               }
                                   /// }
@@ -828,7 +828,7 @@ namespace Galleon.Checkout
         public NetworkEndpoint TestEndpoint = new NetworkEndpoint()
                                               .setURL    (() => $"{CHECKOUT.Network.SERVER_BASE_URL}/authenticate")
                                               .setMethod (Http_Method.Post)
-                                            //.setHeaders(("Authorization", () => "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6ImRpY2Uuc2IuYXBwIiwiaWF0IjoxNzU2Nzk5OTA4fQ.JzzQK4LWemC_VVITMUd-N1B8Ej6ORLdd5rv46LWFK44"))
+                                            //.setHeaders(("Authorization", () => "Bearer <redacted>"))
                                               .setHeaders(("Authorization", () => $"Bearer {CHECKOUT.Network.GalleonUserAccessToken}"))
                                               ;
         
