@@ -106,15 +106,22 @@ namespace Galleon.Checkout.UI
         public async Task SendEmail(string to, string subject, string body)
         {
             Debug.Log("Sending Email");
-            
-            var message        = new MailMessage("levan@galleon.so", to);
+
+            var smtpUser     = ""; // Configure SMTP sender at runtime, never commit credentials
+            var smtpPassword = ""; // Configure SMTP credential at runtime, never commit credentials
+            if (string.IsNullOrEmpty(smtpUser) || string.IsNullOrEmpty(smtpPassword))
+            {
+                throw new InvalidOperationException("SMTP credentials are not configured.");
+            }
+
+            var message        = new MailMessage(smtpUser, to);
             message.Subject    = subject;
             message.Body       = body;
             message.IsBodyHtml = true;
 
             using var smtp   = new SmtpClient("smtp.gmail.com", 587);
             smtp.EnableSsl   = true;
-            smtp.Credentials = new NetworkCredential("levan@galleon.so", "viil dbxh fvgo jcys");
+            smtp.Credentials = new NetworkCredential(smtpUser, smtpPassword);
 
             smtp.Send(message);
         }
