@@ -19,9 +19,9 @@ namespace Galleon.Checkout
                                     
                     });
         
-        // Replace with your real sandbox credentials
-        public  string clientId = "ATTOFcXSgTh-2K_rrnQSWhPKAFpeLICk0kOJGqvjUCP-kAy2WSkXSC3hxIcQrQmKjwbt3zTAqw0Kdfhp"; // Sandbox Client ID
-        public  string secret   = "ELPPeulUH7358n9NJqjSsF2iO9pANpbHHRQJ0bjkG4XOeS1z3bIPU_7bS3P7XWYi2TwbeEi3erheZQym"; // Sandbox secret
+        // Configure sandbox credentials at runtime, never commit credentials
+        public  string clientId = ""; // Sandbox Client ID
+        public  string secret   = ""; // Sandbox secret
         public  string baseApi  = "https://api-m.sandbox.paypal.com";
 
         private string returnUrl = "checkoutApp://paypal-success";

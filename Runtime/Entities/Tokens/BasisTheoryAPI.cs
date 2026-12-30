@@ -11,7 +11,7 @@ namespace Galleon.Checkout
         ///////////////////////////////////////////////////////////////////////////////////// Members
         
         public static string BaseURL = "https://api.basistheory.com";
-        public static string API_KEY = "key_test_us_pvt_XYYMD9r5tEGg2ntQx2g1LE.d0fa100949964f76210eba743ba441c1";
+        public static string API_KEY = "";
         
         ///////////////////////////////////////////////////////////////////////////////////// Lifecycle
         

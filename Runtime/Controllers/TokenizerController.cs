@@ -47,7 +47,7 @@ namespace Galleon.Checkout
                         ///                   "Headers"       :
                         ///                                   {
                         ///                                       "Content-Type" : "application/json",
-                        ///                                       "BT-API-KEY"   : "key_test_us_pvt_Vii1FVRcm9BVtiUjZQBsX.2cb2d1e874906289f09adb4640bdf3d9"
+                        ///                                       "BT-API-KEY"   : "<redacted>"
                         ///                                   }
                         ///               }
                         /// }
