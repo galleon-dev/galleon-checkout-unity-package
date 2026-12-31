@@ -1,0 +1,95 @@
+# Repository Secret Scan Configuration (Gitleaks v8)
+#
+# Extends Gitleaks v8 built-in rules (useDefault = true) with generic SDK,
+# Unity, Firebase, Stripe, Apple, Google, and PEM private-key patterns.
+# All regexes use strict Go RE2 syntax.
+
+title = "Repository Secret Scan Configuration"
+minVersion = "v8.25.0"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "unity-api-token"
+description = "Unity Cloud, UGS, or build-pipeline API token or secret assignment"
+regex = '''(?i)\b[A-Z0-9_.-]{0,20}UNITY[A-Z0-9_.-]{0,25}(?:API_?KEY|SECRET|TOKEN|PAT|PASSWORD)(?:_[A-Z0-9_]+)?\b[\s'"]{0,3}(?:=|:)[\s'"]{0,3}([A-Za-z0-9_\-=.+/]{20,128})(?:$|[\s'",;}\])#])'''
+secretGroup = 1
+entropy = 3.2
+keywords = ["unity"]
+
+[[rules]]
+id = "firebase-token-secret"
+description = "Firebase server key, CI token, or secret assignment"
+regex = '''(?i)\b[A-Z0-9_.-]{0,20}FIREBASE[A-Z0-9_.-]{0,25}(?:SERVER_?KEY|API_?SECRET|SECRET|TOKEN|PRIVATE_?KEY)(?:_[A-Z0-9_]+)?\b[\s'"]{0,3}(?:=|:)[\s'"]{0,3}([A-Za-z0-9_\-=.+/:]{20,180})(?:$|[\s'",;}\])#])'''
+secretGroup = 1
+entropy = 3.2
+keywords = ["firebase"]
+
+[[rules]]
+id = "stripe-live-key"
+description = "Stripe live secret or restricted API key"
+regex = '''\b((?:sk|rk)_live_[0-9A-Za-z]{24,})\b'''
+secretGroup = 1
+keywords = ["sk_live_", "rk_live_"]
+
+[[rules]]
+id = "stripe-webhook-secret"
+description = "Stripe webhook endpoint signing secret"
+regex = '''\b(whsec_[0-9A-Za-z]{24,})\b'''
+secretGroup = 1
+keywords = ["whsec_"]
+
+[[rules]]
+id = "apple-signing-secret"
+description = "Apple App Store Connect, APNs, or developer signing secret assignment"
+regex = '''(?i)\b(?:APPLE|APNS|APP_?STORE_?CONNECT)[A-Z0-9_.-]{0,25}(?:PRIVATE_?KEY|API_?KEY|SECRET|TOKEN|PASSWORD)(?:_[A-Z0-9_]+)?\b[\s'"]{0,3}(?:=|:)[\s'"]{0,3}([A-Za-z0-9_\-=.+/]{20,128})(?:$|[\s'",;}\])#])'''
+secretGroup = 1
+entropy = 3.2
+keywords = ["apple", "apns", "app_store_connect", "appstoreconnect"]
+
+[[rules]]
+id = "google-client-secret"
+description = "Google OAuth, Cloud, or Play Console secret assignment"
+regex = '''(?i)\b(?:GOOGLE|GPLAY|PLAY_?CONSOLE)[A-Z0-9_.-]{0,25}(?:CLIENT_?SECRET|SERVICE_?KEY|API_?SECRET|PRIVATE_?KEY|TOKEN)(?:_[A-Z0-9_]+)?\b[\s'"]{0,3}(?:=|:)[\s'"]{0,3}([A-Za-z0-9_\-=.+/]{20,128})(?:$|[\s'",;}\])#])'''
+secretGroup = 1
+entropy = 3.2
+keywords = ["google", "gplay", "play_console", "playconsole"]
+
+[[rules]]
+id = "pem-private-key"
+description = "PEM-encoded private key block"
+regex = '''(-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY-----)'''
+secretGroup = 1
+keywords = ["private key-----"]
+
+[[allowlists]]
+description = "Ignore dependency lockfiles"
+paths = [
+    '''(?:^|/)(?:package-lock\.json|packages-lock\.json|pnpm-lock\.yaml|yarn\.lock|go\.sum|Cargo\.lock|poetry\.lock)$''',
+]
+
+[[allowlists]]
+description = "Ignore exact whole-token placeholders, template vars, RFC 4122 UUIDs, and non-secret code references"
+regexTarget = "secret"
+regexes = [
+    '''^(?i:(?:replace[_-]?me|change[_-]?me|your[_-]?(?:secret|token|key|password|api[_-]?key)[_-]?here|redacted|not[_-]?a[_-]?secret|example[_-]?do[_-]?not[_-]?use|replace[_-]?with[_-]?real[_-]?secret|(?:placeholder|dummy|example|todo)[_-]?(?:value|secret|token|key|password|only)?))$''',
+    '''^<[A-Za-z0-9_.-]+>$''',
+    '''^\$\{[A-Za-z0-9_.-]+\}$''',
+    '''^\$\{\{[^}]+\}\}$''',
+    '''^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$''',
+    '''^(?:process\.env|os\.environ|import\.meta\.env|Deno\.env|env|vars?|secrets|config|settings|this|self)\.[A-Za-z0-9_.-]+$''',
+    '''^(?-i:[A-Z]{2,}(?:_[A-Z0-9]{2,}){2,})$''',
+]
+
+[[allowlists]]
+description = "Allow explicitly prefixed synthetic FAKE0000 fixtures only inside dedicated test files"
+condition = "AND"
+paths = [
+    '''(?:^|/)(?:__tests__|[Tt]ests?|testdata|fixtures)/''',
+    '''(?:[Tt]ests?\.cs|_test\.(?:go|py|ts|tsx|js|jsx)|\.test\.(?:ts|tsx|js|jsx)|\.spec\.(?:ts|tsx|js|jsx)|test_[A-Za-z0-9_]+\.py)$''',
+]
+regexTarget = "secret"
+regexes = [
+    '''^(?:(?:sk|rk)_(?:live|test)_|whsec_)?FAKE0000[A-Za-z0-9_-]{0,48}$''',
+]
